@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase-browser";
+import { MODO_DEMO } from "@/lib/modo";
 
 const items = [
   { href: "/", label: "Inicio" },
@@ -42,12 +43,14 @@ export default function NavBar() {
             </Link>
           );
         })}
-        <button
-          onClick={handleLogout}
-          className="text-xs md:text-sm px-2 py-1 text-gray-500"
-        >
-          Salir
-        </button>
+        {!MODO_DEMO && (
+          <button
+            onClick={handleLogout}
+            className="text-xs md:text-sm px-2 py-1 text-gray-500"
+          >
+            Salir
+          </button>
+        )}
       </div>
     </nav>
   );

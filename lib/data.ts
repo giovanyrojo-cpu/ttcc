@@ -6,12 +6,14 @@ import {
   seedComisiones,
   seedMetas,
 } from "@/lib/seed-data";
+import { MODO_DEMO } from "@/lib/modo";
 
 // Si Supabase no está configurado (o la tabla aún no existe), el dashboard
 // sigue funcionando con datos semilla en vez de romperse. Quita el fallback
 // cuando la migración real esté cargada.
 
 export async function getLeads(): Promise<Lead[]> {
+  if (MODO_DEMO) return seedLeads;
   try {
     const supabase = createClient();
     const { data, error } = await supabase.from("leads").select("*");
@@ -23,6 +25,7 @@ export async function getLeads(): Promise<Lead[]> {
 }
 
 export async function getProperties(): Promise<Property[]> {
+  if (MODO_DEMO) return seedProperties;
   try {
     const supabase = createClient();
     const { data, error } = await supabase.from("properties").select("*");
@@ -34,6 +37,7 @@ export async function getProperties(): Promise<Property[]> {
 }
 
 export async function getComisiones(): Promise<Comision[]> {
+  if (MODO_DEMO) return seedComisiones;
   try {
     const supabase = createClient();
     const { data, error } = await supabase.from("comisiones").select("*");
@@ -45,6 +49,7 @@ export async function getComisiones(): Promise<Comision[]> {
 }
 
 export async function getMetas(): Promise<Meta[]> {
+  if (MODO_DEMO) return seedMetas;
   try {
     const supabase = createClient();
     const { data, error } = await supabase.from("metas").select("*");

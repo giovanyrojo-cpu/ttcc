@@ -1,0 +1,17 @@
+# Dependencias y compilados
+node_modules/
+.next/
+out/
+
+# Archivos de Pinokio generados en la máquina de cada usuario
+ENVIRONMENT
+logs/
+cache/
+
+# Llaves locales. OJO: .env.local ya está guardado en el historial del repo;
+# esta línea solo evita que se suba una versión nueva. Ver README-PINOKIO.md.
+.env*.local
+
+# Sistema
+.DS_Store
+*.tsbuildinfo
