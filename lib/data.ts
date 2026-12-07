@@ -59,3 +59,24 @@ export async function getMetas(): Promise<Meta[]> {
     return seedMetas;
   }
 }
+
+// --- Piloto Superposición ---
+import { Destino, Senal, Colapso } from "@/lib/superposicion";
+import { seedDestinos, seedSenales, seedColapsos } from "@/lib/seed-data";
+
+async function leerTabla<T>(tabla: string, semilla: T[]): Promise<T[]> {
+  if (MODO_DEMO) return semilla;
+  try {
+    const supabase = createClient();
+    const { data, error } = await supabase.from(tabla).select("*");
+    // Si la tabla aún no existe (migración sin aplicar), usa el ejemplo.
+    if (error || !data) return semilla;
+    return data as T[];
+  } catch {
+    return semilla;
+  }
+}
+
+export const getDestinos = () => leerTabla<Destino>("lead_destinos", seedDestinos);
+export const getSenales = () => leerTabla<Senal>("lead_senales", seedSenales);
+export const getColapsos = () => leerTabla<Colapso>("lead_colapsos", seedColapsos);

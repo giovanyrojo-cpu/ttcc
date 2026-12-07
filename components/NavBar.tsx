@@ -11,6 +11,7 @@ const items = [
   { href: "/pipeline", label: "Pipeline" },
   { href: "/commissions", label: "Comisiones" },
   { href: "/properties", label: "Propiedades" },
+  { href: "/superposicion", label: "Cuántico" },
 ];
 
 export default function NavBar() {

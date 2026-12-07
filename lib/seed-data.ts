@@ -62,3 +62,36 @@ export const seedMetas: Meta[] = [
   { id: "6", periodo: "mensual", metrica: "propuestas", objetivo: 8, actual: 0 },
   { id: "7", periodo: "mensual", metrica: "cierres", objetivo: 2, actual: 0 },
 ];
+
+// --- Piloto Superposición: EJEMPLO para ver la pantalla en DEMO. ---
+// No son prospectos reales; se reemplazan con los 20 del piloto.
+import { Destino, Senal, Colapso } from "@/lib/superposicion";
+
+export const seedDestinos: Destino[] = [
+  { id: "d1", lead_id: "1", destino: "Renta nave 1,000-2,000 m²", peso: 50 },
+  { id: "d2", lead_id: "1", destino: "Compra terreno industrial", peso: 30 },
+  { id: "d3", lead_id: "1", destino: "Build to Suit", peso: 20 },
+];
+
+export const seedSenales: Senal[] = [
+  {
+    id: "s1",
+    lead_id: "1",
+    destino_id: "d1",
+    efecto: "refuerza",
+    fuerza: 2,
+    nota: "EJEMPLO: pidió fichas de naves en renta",
+    fecha: "2026-12-01",
+  },
+  {
+    id: "s2",
+    lead_id: "1",
+    destino_id: "d2",
+    efecto: "contradice",
+    fuerza: 2,
+    nota: "EJEMPLO: dijo que no quiere inmovilizar capital",
+    fecha: "2026-12-03",
+  },
+];
+
+export const seedColapsos: Colapso[] = [];
