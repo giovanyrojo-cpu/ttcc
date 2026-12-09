@@ -1,0 +1,23 @@
+{
+  "swarms": {
+    "swarm-1796850958093-low8hv": {
+      "swarmId": "swarm-1796850958093-low8hv",
+      "topology": "hierarchical",
+      "maxAgents": 5,
+      "status": "running",
+      "agents": [],
+      "tasks": [],
+      "config": {
+        "topology": "hierarchical",
+        "maxAgents": 5,
+        "strategy": "specialized",
+        "communicationProtocol": "message-bus",
+        "autoScaling": true,
+        "consensusMechanism": "majority"
+      },
+      "createdAt": "2026-12-09T21:15:58.093Z",
+      "updatedAt": "2026-12-09T21:15:58.093Z"
+    }
+  },
+  "version": "3.0.0"
+}
