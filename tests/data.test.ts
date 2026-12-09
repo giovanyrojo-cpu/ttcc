@@ -5,7 +5,7 @@ vi.mock("@/lib/supabase-server", () => ({ createClient: () => ({ from }) }));
 vi.mock("@/lib/modo", () => ({ MODO_DEMO: false }));
 
 import { getLeads, getComisiones } from "@/lib/data";
-import { seedLeads, seedComisiones } from "@/lib/seed-data";
+import { seedLeads } from "@/lib/seed-data";
 
 const resp = (r: unknown) => ({ select: async () => r });
 beforeEach(() => from.mockReset());
@@ -28,10 +28,14 @@ describe("lib/data fallback", () => {
     from.mockReturnValue(resp({ data: [], error: null }));
     expect(await getComisiones()).toEqual([]);
   });
-  // RIESGO documentado: un fallo de la base muestra comisiones DE EJEMPLO
-  // como si fueran reales. Este test fija el comportamiento actual.
-  it("RIESGO: error en comisiones -> muestra semilla", async () => {
+  it("error en comisiones -> lista vacía, nunca datos de ejemplo", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
     from.mockReturnValue(resp({ data: null, error: { message: "x" } }));
-    expect(await getComisiones()).toBe(seedComisiones);
+    expect(await getComisiones()).toEqual([]);
+  });
+  it("excepción en comisiones -> lista vacía", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    from.mockReturnValue({ select: async () => { throw new Error("boom"); } });
+    expect(await getComisiones()).toEqual([]);
   });
 });

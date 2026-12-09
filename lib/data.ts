@@ -41,10 +41,15 @@ export async function getComisiones(): Promise<Comision[]> {
   try {
     const supabase = createClient();
     const { data, error } = await supabase.from("comisiones").select("*");
-    if (error || !data) return seedComisiones;
+    // Dinero: ante un error NO se muestran datos de ejemplo como si fueran reales.
+    if (error || !data) {
+      console.error("getComisiones: no se pudo leer Supabase", error?.message);
+      return [];
+    }
     return data as Comision[];
-  } catch {
-    return seedComisiones;
+  } catch (e) {
+    console.error("getComisiones: excepción al leer Supabase", e);
+    return [];
   }
 }
 
