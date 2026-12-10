@@ -5,7 +5,6 @@ vi.mock("@/lib/supabase-server", () => ({ createClient: () => ({ from }) }));
 vi.mock("@/lib/modo", () => ({ MODO_DEMO: false }));
 
 import { getLeads, getComisiones } from "@/lib/data";
-import { seedLeads } from "@/lib/seed-data";
 
 const resp = (r: unknown) => ({ select: async () => r });
 beforeEach(() => from.mockReset());
@@ -16,13 +15,19 @@ describe("lib/data fallback", () => {
     from.mockReturnValue(resp({ data: real, error: null }));
     expect(await getLeads()).toEqual(real);
   });
-  it("error de Supabase -> semilla", async () => {
+  it("error de Supabase -> lista vacía, no semilla", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
     from.mockReturnValue(resp({ data: null, error: { message: "x" } }));
-    expect(await getLeads()).toBe(seedLeads);
+    expect(await getLeads()).toEqual([]);
   });
-  it("excepción -> semilla", async () => {
+  it("tabla vacía real -> lista vacía", async () => {
+    from.mockReturnValue(resp({ data: [], error: null }));
+    expect(await getLeads()).toEqual([]);
+  });
+  it("excepción -> lista vacía", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
     from.mockReturnValue({ select: async () => { throw new Error("boom"); } });
-    expect(await getLeads()).toBe(seedLeads);
+    expect(await getLeads()).toEqual([]);
   });
   it("comisiones: lista vacía real se respeta", async () => {
     from.mockReturnValue(resp({ data: [], error: null }));

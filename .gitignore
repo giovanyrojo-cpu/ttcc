@@ -24,3 +24,5 @@ cache/
 .claude-flow/logs/
 .claude-flow/sessions/
 .swarm/
+.claude-flow/swarm/
+.claude-flow/policy/
